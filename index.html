@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raja Mantri Chor Sipahi — राजा मंत्री चोर सिपाही</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-bg: #F6F4EF;
+      --paper-card: #FAF8F4;
+      --paper-edge: #E5E0D5;
+      --ink: #1E1D1B;
+      --ink-muted: #6A665E;
+      --raja: #B68A2D;
+      --raja-bg: #F8F0DC;
+      --mantri: #235D63;
+      --mantri-bg: #E2F0F1;
+      --chor: #A64232;
+      --chor-bg: #F7E5E2;
+      --sipahi: #344E41;
+      --sipahi-bg: #E5ECE8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Subtle archival paper grain texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 0;
+      background-image:
+        radial-gradient(rgba(30,29,27,0.03) 1px, transparent 0),
+        radial-gradient(rgba(30,29,27,0.025) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Tabletop surface */
+    .tabletop {
+      background: radial-gradient(circle at 50% 42%, #ECE8DF 0%, #DFD9CC 65%, #D3CCBC 100%);
+      box-shadow: inset 0 2px 18px rgba(30,29,27,0.08);
+      border: 1px solid rgba(30,29,27,0.08);
+    }
+
+    /* Folded Paper Chit (Parchi) */
+    .parchi {
+      position: relative;
+      background: linear-gradient(135deg, #FDFBF7 0%, #F4F0E7 49%, #EAE4D7 50%, #F9F6F0 100%);
+      border: 1px solid #D8D1C2;
+      box-shadow:
+        0 4px 10px rgba(30, 29, 27, 0.12),
+        0 1px 2px rgba(30, 29, 27, 0.08),
+        inset 0 0 0 1px rgba(255,255,255,0.7);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    /* Crisp fold creases */
+    .parchi::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, transparent 49.2%, rgba(30,29,27,0.08) 49.8%, rgba(255,255,255,0.7) 50.4%, transparent 51%),
+        linear-gradient(to right, transparent 49.2%, rgba(30,29,27,0.06) 49.8%, rgba(255,255,255,0.5) 50.4%, transparent 51%);
+      border-radius: inherit;
+    }
+
+    .parchi-interactive:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(30, 29, 27, 0.16);
+    }
+
+    .parchi-interactive:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* Throw into air animation */
+    @keyframes tossParchi0 {
+      0% { transform: translate(0, 120px) scale(0.55) rotate(-180deg); opacity: 0; }
+      45% { transform: translate(-22px, -78px) scale(1.12) rotate(-25deg); opacity: 1; }
+      75% { transform: translate(6px, 8px) scale(0.96) rotate(8deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(-7deg); opacity: 1; }
+    }
+    @keyframes tossParchi1 {
+      0% { transform: translate(0, 120px) scale(0.55) rotate(160deg); opacity: 0; }
+      42% { transform: translate(24px, -92px) scale(1.15) rotate(28deg); opacity: 1; }
+      78% { transform: translate(-5px, 6px) scale(0.97) rotate(-6deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(5deg); opacity: 1; }
+    }
+    @keyframes tossParchi2 {
+      0% { transform: translate(0, 110px) scale(0.55) rotate(-120deg); opacity: 0; }
+      48% { transform: translate(-18px, -68px) scale(1.1) rotate(18deg); opacity: 1; }
+      80% { transform: translate(4px, 5px) scale(0.98) rotate(-4deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(6deg); opacity: 1; }
+    }
+    @keyframes tossParchi3 {
+      0% { transform: translate(0, 110px) scale(0.55) rotate(190deg); opacity: 0; }
+      46% { transform: translate(16px, -84px) scale(1.12) rotate(-22deg); opacity: 1; }
+      76% { transform: translate(-6px, 7px) scale(0.96) rotate(7deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(-5deg); opacity: 1; }
+    }
+
+    .toss-0 { animation: tossParchi0 0.85s cubic-bezier(0.2, 0.85, 0.3, 1.02) forwards; }
+    .toss-1 { animation: tossParchi1 0.9s cubic-bezier(0.2, 0.85, 0.3, 1.02) 0.06s forwards; }
+    .toss-2 { animation: tossParchi2 0.88s cubic-bezier(0.2, 0.85, 0.3, 1.02) 0.12s forwards; }
+    .toss-3 { animation: tossParchi3 0.92s cubic-bezier(0.2, 0.85, 0.3, 1.02) 0.18s forwards; }
+
+    /* Unfold animation */
+    @keyframes unfoldCard {
+      0% { transform: perspective(600px) rotateX(68deg) scale(0.85); opacity: 0.4; }
+      60% { transform: perspective(600px) rotateX(-8deg) scale(1.03); opacity: 1; }
+      100% { transform: perspective(600px) rotateX(0deg) scale(1); opacity: 1; }
+    }
+    .unfold-anim {
+      animation: unfoldCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Speech bubble pop */
+    @keyframes popIn {
+      0% { transform: scale(0.82) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .pop-in {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle face micro-animations for reading bluffs */
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+    @keyframes nervousJitter {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-1px); }
+      75% { transform: translateX(1px); }
+    }
+    @keyframes sweatDrop {
+      0% { transform: translateY(0); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateY(9px); opacity: 0; }
+    }
+    @keyframes pupilShift {
+      0%, 40%, 100% { transform: translateX(0); }
+      55%, 80% { transform: translateX(2px); }
+    }
+
+    .eye-blink { transform-origin: center; animation: blinkEyes 3.8s infinite; }
+    .face-nervous { animation: nervousJitter 0.38s infinite; }
+    .sweat-anim { animation: sweatDrop 1.8s infinite ease-in; }
+    .pupil-glance { animation: pupilShift 3.2s infinite ease-in-out; }
+
+    /* Minimal custom scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: #CFC8BA; border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    /* Pulse highlight for active suspect */
+    @keyframes suspectPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(166, 66, 50, 0.28); }
+      50% { box-shadow: 0 0 0 6px rgba(166, 66, 50, 0); }
+    }
+    .suspect-glow {
+      animation: suspectPulse 1.8s infinite;
+    }
+
+    /* Speaker highlight ring for dialogue reading */
+    @keyframes speakerGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(182, 138, 45, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(182, 138, 45, 0); }
+    }
+    .speaker-active {
+      animation: speakerGlow 1.6s infinite;
+      border-radius: 16px;
+      background: rgba(250, 248, 244, 0.85);
+    }
+
+    /* Ensure final screen always sits cleanly on top */
+    #view-final {
+      position: relative;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col items-center">
+
+  <!-- App Shell (Mobile-First max width) -->
+  <div id="app" class="relative z-10 w-full max-w-md min-h-screen flex flex-col px-4 pt-3 pb-6">
+
+    <!-- Top Minimal Header -->
+    <header class="flex items-center justify-between py-2 mb-2">
+      <button id="btn-home" onclick="handleHomeClick()" class="flex items-center gap-2 text-left active:opacity-70 transition">
+        <div class="w-8 h-8 rounded-xl bg-[#1E1D1B] text-[#F6F4EF] flex items-center justify-center shadow-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/>
+            <path d="M4 21h16"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-sm font-bold leading-tight tracking-tight text-[#1E1D1B]">Raja Mantri</h1>
+          <p class="text-[10px] tracking-wide text-[#6A665E] leading-none">चोर सिपाही</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btn-header-exit" onclick="requestExitGame()" title="Exit Game" class="hidden px-2.5 h-9 rounded-xl bg-[#F7E5E2] border border-[#E5BFB8] text-[#A64232] text-[11px] font-bold flex items-center gap-1 shadow-sm active:scale-95 transition">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Exit</span>
+        </button>
+        <button onclick="openModal('scoreboard')" title="Scoreboard" class="w-9 h-9 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] flex items-center justify-center text-[#1E1D1B] shadow-sm active:scale-95 transition">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+          </svg>
+        </button>
+        <button onclick="openModal('instructions')" title="How to Play" class="w-9 h-9 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] flex items-center justify-center text-[#1E1D1B] shadow-sm active:scale-95 transition">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </button>
+        <button onclick="openModal('settings')" title="Settings" class="w-9 h-9 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] flex items-center justify-center text-[#1E1D1B] shadow-sm active:scale-95 transition">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME / ENTRY -->
+    <main id="view-home" class="flex-1 flex flex-col justify-between">
+      <div class="mt-4 text-center">
+        <!-- Decorative 4 folded paper chits fan -->
+        <div class="relative h-28 flex items-center justify-center mb-5">
+          <div class="parchi w-16 h-20 rounded-lg absolute -translate-x-12 translate-y-2 -rotate-12 flex flex-col items-center justify-center">
+            <span class="text-[10px] font-bold tracking-wider text-[#B68A2D]">RAJA</span>
+            <span class="text-[9px] text-[#6A665E]">1000</span>
+          </div>
+          <div class="parchi w-16 h-20 rounded-lg absolute -translate-x-4 -translate-y-1 -rotate-4 flex flex-col items-center justify-center z-10">
+            <span class="text-[10px] font-bold tracking-wider text-[#235D63]">MANTRI</span>
+            <span class="text-[9px] text-[#6A665E]">0500</span>
+          </div>
+          <div class="parchi w-16 h-20 rounded-lg absolute translate-x-4 -translate-y-1 rotate-4 flex flex-col items-center justify-center z-10">
+            <span class="text-[10px] font-bold tracking-wider text-[#344E41]">SIPAHI</span>
+            <span class="text-[9px] text-[#6A665E]">0300</span>
+          </div>
+          <div class="parchi w-16 h-20 rounded-lg absolute translate-x-12 translate-y-2 rotate-12 flex flex-col items-center justify-center">
+            <span class="text-[10px] font-bold tracking-wider text-[#A64232]">CHOR</span>
+            <span class="text-[9px] text-[#6A665E]">0000</span>
+          </div>
+        </div>
+
+        <h2 class="font-display text-3xl font-bold text-[#1E1D1B] tracking-tight">Raja Mantri<br/>Chor Sipahi</h2>
+        <p class="text-sm text-[#6A665E] mt-1.5" id="home-subtitle">राजा मंत्री चोर सिपाही • 11 Rounds</p>
+      </div>
+
+      <!-- Player Name Card -->
+      <div class="bg-[#FAF8F4] border border-[#E5E0D5] rounded-2xl p-4 shadow-sm my-4">
+        <label for="input-name" class="block text-[11px] font-semibold uppercase tracking-wider text-[#6A665E] mb-1.5" data-i18n="yourName">Your Name</label>
+        <input id="input-name" type="text" maxlength="14" placeholder="Enter your name"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F4EF] border border-[#DCD6C8] text-[#1E1D1B] text-sm font-medium focus:outline-none focus:border-[#1E1D1B] transition" />
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-1 gap-2.5 mt-4">
+          <button onclick="startQuickPlay()" class="w-full py-3.5 px-4 rounded-xl bg-[#1E1D1B] text-[#F6F4EF] font-semibold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <span data-i18n="quickPlay">Quick Play (vs 3 AI)</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="createOnlineRoom()" class="py-3 px-3 rounded-xl bg-[#FAF8F4] border border-[#1E1D1B] text-[#1E1D1B] font-semibold text-xs active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+              <span data-i18n="createRoom">Create Room</span>
+            </button>
+            <button onclick="toggleJoinBox()" class="py-3 px-3 rounded-xl bg-[#ECE8DF] border border-[#D8D1C2] text-[#1E1D1B] font-semibold text-xs active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+              <span data-i18n="joinRoom">Join Room</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Join Room Box -->
+        <div id="join-box" class="hidden mt-3 pt-3 border-t border-[#E5E0D5]">
+          <div class="flex gap-2">
+            <input id="input-code" type="text" maxlength="4" placeholder="CODE (e.g. 4829)"
+              class="flex-1 px-3 py-2.5 rounded-xl bg-[#F6F4EF] border border-[#DCD6C8] text-center tracking-[0.25em] uppercase font-bold text-sm focus:outline-none focus:border-[#1E1D1B]" />
+            <button onclick="joinOnlineRoom()" class="px-4 py-2.5 rounded-xl bg-[#235D63] text-white font-semibold text-xs active:scale-95 transition">Join</button>
+          </div>
+          <p id="join-status" class="text-[11px] text-[#6A665E] mt-1.5 text-center"></p>
+        </div>
+      </div>
+
+      <!-- Minimal Point Reference Strip -->
+      <div class="grid grid-cols-4 gap-1.5 text-center mb-1">
+        <div class="bg-[#F8F0DC] border border-[#E6D3A3] rounded-xl py-2">
+          <div class="text-[10px] font-bold text-[#8E6919]">RAJA</div>
+          <div class="text-xs font-bold text-[#1E1D1B]">1000</div>
+        </div>
+        <div class="bg-[#E2F0F1] border border-[#BBD6D9] rounded-xl py-2">
+          <div class="text-[10px] font-bold text-[#235D63]">MANTRI</div>
+          <div class="text-xs font-bold text-[#1E1D1B]">0500</div>
+        </div>
+        <div class="bg-[#E5ECE8] border border-[#C1D2C9] rounded-xl py-2">
+          <div class="text-[10px] font-bold text-[#344E41]">SIPAHI</div>
+          <div class="text-xs font-bold text-[#1E1D1B]">0300</div>
+        </div>
+        <div class="bg-[#F7E5E2] border border-[#E5BFB8] rounded-xl py-2">
+          <div class="text-[10px] font-bold text-[#A64232]">CHOR</div>
+          <div class="text-xs font-bold text-[#1E1D1B]">0000</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: LOBBY (ROOM WAITING AREA) -->
+    <main id="view-lobby" class="hidden flex-1 flex flex-col justify-between">
+      <div class="bg-[#FAF8F4] border border-[#E5E0D5] rounded-2xl p-4 shadow-sm mt-2">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider font-semibold text-[#6A665E]" data-i18n="roomCode">Room Code</p>
+            <div class="flex items-center gap-2">
+              <span id="lobby-code" class="font-display text-3xl font-bold tracking-[0.18em] text-[#1E1D1B]">----</span>
+              <button onclick="copyRoomCode()" class="px-2.5 py-1 rounded-lg bg-[#ECE8DF] text-[#1E1D1B] text-[11px] font-semibold active:scale-95 transition">Copy</button>
+            </div>
+          </div>
+          <div class="text-right">
+            <span id="lobby-mode-badge" class="inline-block px-2.5 py-1 rounded-full bg-[#E2F0F1] text-[#235D63] text-[10px] font-bold uppercase tracking-wider">Online</span>
+            <p class="text-[11px] text-[#6A665E] mt-1">11 Rounds</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-[#6A665E] mb-3" data-i18n="lobbyHint">Empty seats auto-fill with AI bots when the host starts.</p>
+
+        <!-- 4 Seats Grid -->
+        <div id="lobby-seats" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <button id="btn-start-room" onclick="hostStartGame()" class="w-full py-3.5 rounded-xl bg-[#1E1D1B] text-[#F6F4EF] font-semibold text-sm shadow-sm active:scale-[0.98] transition">
+          Start Game (Fill Empty with AI)
+        </button>
+        <p id="lobby-wait-msg" class="hidden text-center text-xs text-[#6A665E] py-2">Waiting for host to start...</p>
+        <button onclick="requestExitGame()" class="w-full py-2.5 rounded-xl bg-[#F7E5E2] border border-[#E5BFB8] text-[#A64232] font-semibold text-xs active:scale-[0.98] transition">
+          Exit Lobby
+        </button>
+      </div>
+    </main>
+
+    <!-- VIEW 3: GAME TABLE -->
+    <main id="view-game" class="hidden flex-1 flex flex-col justify-between gap-2">
+
+      <!-- Round & Thrower Status Bar -->
+      <div class="flex items-center justify-between bg-[#FAF8F4] border border-[#E5E0D5] rounded-xl px-3 py-2 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-lg bg-[#1E1D1B] text-[#F6F4EF] text-[11px] font-bold" id="hud-round">R1 / 11</span>
+          <span class="text-[11px] text-[#6A665E] font-medium truncate max-w-[130px]" id="hud-thrower">Thrower: —</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="hud-room-tag" class="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-md bg-[#ECE8DF] text-[#1E1D1B]">SOLO</span>
+        </div>
+      </div>
+
+      <!-- 4-Player Seat Tabletop Arena -->
+      <section class="tabletop relative flex-1 min-h-[430px] rounded-3xl p-3 flex flex-col justify-between overflow-hidden">
+
+        <!-- TOP SEAT (Player index relative +2) -->
+        <div id="seat-top" class="flex flex-col items-center relative z-10"></div>
+
+        <!-- MIDDLE ROW: LEFT SEAT | CENTER TABLE (PARCHIS / DIALOGUE) | RIGHT SEAT -->
+        <div class="flex items-center justify-between gap-1 my-1 relative z-10">
+          <div id="seat-left" class="w-[82px] flex flex-col items-center"></div>
+
+          <!-- Center Table Area -->
+          <div class="flex-1 flex flex-col items-center justify-center min-h-[168px] px-1">
+            <!-- Dialogue Banner -->
+            <div id="dialogue-box" class="hidden mb-2 w-full max-w-[205px] bg-[#FAF8F4] border border-[#D8D1C2] rounded-2xl px-3 py-2 shadow-md text-center pop-in">
+              <div id="dialogue-speaker" class="text-[10px] font-bold uppercase tracking-wider text-[#B68A2D]">Raja</div>
+              <div id="dialogue-text" class="text-xs font-semibold text-[#1E1D1B] leading-snug mt-0.5">"Raja ka Mantri kaun?"</div>
+              <div id="dialogue-progress-wrap" class="hidden mt-1.5 h-1 w-full bg-[#ECE8DF] rounded-full overflow-hidden">
+                <div id="dialogue-progress-bar" class="h-full bg-[#B68A2D] transition-all duration-1000 ease-linear" style="width:100%"></div>
+              </div>
+              <div class="mt-1 flex items-center justify-center gap-3">
+                <button onclick="speakCurrentDialogue()" class="inline-flex items-center gap-1 text-[10px] text-[#6A665E] active:text-[#1E1D1B]">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span>Speak</span>
+                </button>
+                <span id="dialogue-auto-note" class="text-[9px] text-[#8A857C]"></span>
+              </div>
+            </div>
+
+            <!-- 20-Second Guess Countdown Timer -->
+            <div id="guess-timer-box" class="hidden mb-2 w-full max-w-[195px] bg-[#FAF8F4] border border-[#D8D1C2] rounded-xl px-2.5 py-1.5 shadow-sm">
+              <div class="flex items-center justify-between text-[10px] font-bold mb-1">
+                <span id="guess-timer-label" class="text-[#235D63]">Guess Timer</span>
+                <span id="guess-timer-text" class="text-[#1E1D1B] tabular-nums">20s</span>
+              </div>
+              <div class="w-full h-1.5 bg-[#ECE8DF] rounded-full overflow-hidden">
+                <div id="guess-timer-bar" class="h-full bg-[#235D63] transition-all duration-300 linear" style="width:100%"></div>
+              </div>
+            </div>
+
+            <!-- 4 Folded Paper Chits Grid on Table -->
+            <div id="center-chits" class="grid grid-cols-2 gap-2.5"></div>
+
+            <!-- Primary Center Action Button (Throw / Next / Hint) -->
+            <div id="center-action" class="mt-2.5 text-center w-full"></div>
+          </div>
+
+          <div id="seat-right" class="w-[82px] flex flex-col items-center"></div>
+        </div>
+
+        <!-- BOTTOM SEAT (Local Human Player) -->
+        <div id="seat-bottom" class="flex flex-col items-center relative z-10"></div>
+
+        <!-- Round Result Overlay (Inside Table) -->
+        <div id="round-overlay" class="hidden absolute inset-0 z-30 bg-[#1E1D1B]/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div class="bg-[#FAF8F4] border border-[#D8D1C2] rounded-2xl p-4 w-full max-w-[300px] shadow-xl pop-in">
+            <div class="text-center mb-3">
+              <div id="result-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-1"></div>
+              <h3 id="result-title" class="font-display text-xl font-bold text-[#1E1D1B]"></h3>
+              <p id="result-sub" class="text-xs text-[#6A665E] mt-0.5"></p>
+            </div>
+            <div id="result-rows" class="space-y-1.5 mb-4"></div>
+            <button id="btn-next-round" onclick="nextRoundAction()" class="w-full py-3 rounded-xl bg-[#1E1D1B] text-[#F6F4EF] font-semibold text-sm active:scale-[0.98] transition">
+              Next Round
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Quick Status Bar -->
+      <div id="phase-hint" class="text-center text-xs text-[#6A665E] font-medium py-1"></div>
+    </main>
+
+    <!-- VIEW 4: FINAL PODIUM (AFTER ROUND 11) -->
+    <main id="view-final" class="hidden flex-1 flex flex-col justify-between py-2">
+      <div class="text-center mt-2">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#F8F0DC] border border-[#E6D3A3] text-[#B68A2D] shadow-sm mb-3">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11zm2 2h16v2H4v-2z"/>
+          </svg>
+        </div>
+        <h2 class="font-display text-3xl font-bold text-[#1E1D1B]">Final Standings</h2>
+        <p id="final-winner-text" class="text-sm text-[#6A665E] mt-1">11 Rounds Complete</p>
+      </div>
+
+      <div id="final-leaderboard" class="space-y-2.5 my-5"></div>
+
+      <div class="grid grid-cols-1 gap-2.5">
+        <button onclick="playAgain()" class="w-full py-3.5 rounded-xl bg-[#1E1D1B] text-[#F6F4EF] font-semibold text-sm shadow-sm active:scale-[0.98] transition">
+          Play Again (11 Rounds)
+        </button>
+        <button onclick="openModal('scoreboard')" class="w-full py-3 rounded-xl bg-[#FAF8F4] border border-[#D8D1C2] text-[#1E1D1B] font-semibold text-xs active:scale-[0.98] transition">
+          View Round-by-Round Table
+        </button>
+        <button onclick="confirmExitGame()" class="w-full py-2.5 rounded-xl bg-[#F7E5E2] border border-[#E5BFB8] text-[#A64232] font-semibold text-xs active:scale-[0.98] transition">
+          Exit to Menu
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL BACKDROP & DIALOGS -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#1E1D1B]/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event)">
+
+    <!-- Instructions Modal -->
+    <div id="modal-instructions" class="hidden bg-[#FAF8F4] w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-[#E5E0D5] p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-xl font-bold text-[#1E1D1B]">How to Play</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#ECE8DF] flex items-center justify-center text-[#1E1D1B]">✕</button>
+      </div>
+      <div class="space-y-3 text-xs leading-relaxed text-[#3E3C37]">
+        <p><strong>Raja Mantri Chor Sipahi</strong> (राजा मंत्री चोर सिपाही) is played over <strong>11 rounds</strong> with 4 folded paper chits (<em>parchis</em>). Every round, the next player throws the 4 chits on the table.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-xl bg-[#F8F0DC] border border-[#E6D3A3]">
+            <div class="font-bold text-[#8E6919]">Raja (राजा)</div>
+            <div>1000 points</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#E2F0F1] border border-[#BBD6D9]">
+            <div class="font-bold text-[#235D63]">Mantri (मंत्री)</div>
+            <div>0500 points</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#E5ECE8] border border-[#C1D2C9]">
+            <div class="font-bold text-[#344E41]">Sipahi (सिपाही)</div>
+            <div>0300 points</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#F7E5E2] border border-[#E5BFB8]">
+            <div class="font-bold text-[#A64232]">Chor (चोर)</div>
+            <div>0000 points</div>
+          </div>
+        </div>
+        <ol class="list-decimal pl-4 space-y-1.5">
+          <li><strong>Throw & Pick:</strong> One player throws the 4 chits. Everyone picks 1 folded paper chit to unfold their secret role.</li>
+          <li><strong>The Call:</strong> Raja reveals and asks <em>"Raja ka Mantri kaun?"</em> Mantri replies <em>"Main (Me)"</em>. Raja orders <em>"Chor Sipahi ka pata lagao"</em>.</li>
+          <li><strong>Read the Faces:</strong> Chor and Sipahi stay face-down. Watch their animated face expressions (sweat drop, nervous glance, calm blink, smirk) to guess who is the <strong>Chor</strong>.</li>
+          <li><strong>Scoring Twist:</strong>
+            <br>• Correct guess → Mantri keeps <strong>0500</strong>, Chor gets <strong>0000</strong>.
+            <br>• Wrong guess → Mantri gets <strong>0000</strong>, Chor steals <strong>0500</strong>!
+            <br>• Raja (1000) & Sipahi (0300) always keep their points.
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="hidden bg-[#FAF8F4] w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-[#E5E0D5] p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-bold text-[#1E1D1B]">Settings</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#ECE8DF] flex items-center justify-center text-[#1E1D1B]">✕</button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-semibold text-[#1E1D1B]">Ambient Tabla Music</div>
+            <div class="text-[11px] text-[#6A665E]">Soft minimal rhythm loop</div>
+          </div>
+          <button id="toggle-music" onclick="toggleMusic()" class="w-12 h-7 rounded-full bg-[#DCD6C8] relative transition">
+            <span class="block w-5 h-5 rounded-full bg-white shadow absolute top-1 left-1 transition-transform"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-semibold text-[#1E1D1B]">Sound Effects (SFX)</div>
+            <div class="text-[11px] text-[#6A665E]">Paper toss, unfold & chimes</div>
+          </div>
+          <button id="toggle-sfx" onclick="toggleSFX()" class="w-12 h-7 rounded-full bg-[#1E1D1B] relative transition">
+            <span class="block w-5 h-5 rounded-full bg-white shadow absolute top-1 left-1 translate-x-5 transition-transform"></span>
+          </button>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <span>Volume</span>
+            <span id="vol-label">70%</span>
+          </div>
+          <input id="vol-slider" type="range" min="0" max="100" value="70" oninput="setVolume(this.value)" class="w-full accent-[#1E1D1B]" />
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[#E5E0D5]">
+          <div>
+            <div class="font-semibold text-[#1E1D1B]">Language Labels</div>
+            <div class="text-[11px] text-[#6A665E]">Hinglish / Hindi + English</div>
+          </div>
+          <button id="toggle-lang" onclick="toggleLang()" class="px-3 py-1.5 rounded-lg bg-[#ECE8DF] text-[#1E1D1B] text-xs font-bold">
+            Hinglish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoreboard Modal -->
+    <div id="modal-scoreboard" class="hidden bg-[#FAF8F4] w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-[#E5E0D5] p-5 shadow-2xl max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-xl font-bold text-[#1E1D1B]">Scoreboard</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#ECE8DF] flex items-center justify-center text-[#1E1D1B]">✕</button>
+      </div>
+      <div id="scoreboard-content" class="overflow-y-auto flex-1 text-xs"></div>
+    </div>
+
+    <!-- Exit Confirmation Modal -->
+    <div id="modal-exit" class="hidden bg-[#FAF8F4] w-full max-w-sm rounded-t-3xl sm:rounded-2xl border border-[#E5E0D5] p-5 shadow-2xl text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-[#F7E5E2] border border-[#E5BFB8] text-[#A64232] flex items-center justify-center mb-3">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </div>
+      <h3 class="font-display text-xl font-bold text-[#1E1D1B]">Leave Current Match?</h3>
+      <p class="text-xs text-[#6A665E] mt-1.5 mb-5">Your round progress will be lost and you will return to the main menu.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeModal()" class="py-3 rounded-xl bg-[#ECE8DF] text-[#1E1D1B] font-semibold text-xs active:scale-95 transition">
+          Cancel
+        </button>
+        <button onclick="confirmExitGame()" class="py-3 rounded-xl bg-[#A64232] text-white font-semibold text-xs shadow-sm active:scale-95 transition">
+          Exit Game
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-[#1E1D1B] text-[#F6F4EF] text-xs font-medium px-4 py-2 rounded-full shadow-lg whitespace-nowrap"></div>
+
+  <!-- Main Game & Firebase Module -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ----------------------------------------------------------
+       1. CONSTANTS & ROLE DEFINITIONS
+    ---------------------------------------------------------- */
+    const TOTAL_ROUNDS = 11;
+    const BOT_NAMES = ["Bot Aarav", "Bot Diya", "Bot Kabir", "Bot Meera"];
+    const ROLES = {
+      RAJA:   { key: "RAJA",   label: "Raja",   hi: "राजा",   points: 1000, color: "#B68A2D", bg: "#F8F0DC", border: "#E6D3A3" },
+      MANTRI: { key: "MANTRI", label: "Mantri", hi: "मंत्री", points: 500,  color: "#235D63", bg: "#E2F0F1", border: "#BBD6D9" },
+      SIPAHI: { key: "SIPAHI", label: "Sipahi", hi: "सिपाही", points: 300,  color: "#344E41", bg: "#E5ECE8", border: "#C1D2C9" },
+      CHOR:   { key: "CHOR",   label: "Chor",   hi: "चोर",    points: 0,    color: "#A64232", bg: "#F7E5E2", border: "#E5BFB8" }
+    };
+
+    /* ----------------------------------------------------------
+       2. WEB AUDIO API (SFX + MINIMAL TABLA AMBIENT LOOP)
+    ---------------------------------------------------------- */
+    const AudioEngine = {
+      ctx: null,
+      sfxOn: true,
+      musicOn: false,
+      volume: 0.7,
+      musicTimer: null,
+      beatIdx: 0,
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      },
+
+      playPaperToss() {
+        if (!this.sfxOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const dur = 0.28;
+        const buffer = this.ctx.createBuffer(1, this.ctx.sampleRate * dur, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(600, now);
+        filter.frequency.exponentialRampToValueAtTime(2100, now + dur);
+        filter.Q.value = 1.2;
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.22 * this.volume, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+        src.start(now);
+      },
+
+      playPaperUnfold() {
+        if (!this.sfxOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [0, 0.06].forEach((offset, i) => {
+          const dur = 0.09;
+          const buffer = this.ctx.createBuffer(1, this.ctx.sampleRate * dur, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let j = 0; j < data.length; j++) data[j] = (Math.random() * 2 - 1) * (1 - j / data.length);
+          const src = this.ctx.createBufferSource();
+          src.buffer = buffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "highpass";
+          filter.frequency.value = i === 0 ? 1800 : 2600;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.14 * this.volume, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+          src.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+          src.start(now + offset);
+        });
+      },
+
+      playChime(freq = 523.25) {
+        if (!this.sfxOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.02, now + 0.18);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14 * this.volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.46);
+      },
+
+      playResult(correct) {
+        if (!this.sfxOn) return;
+        const notes = correct ? [523.25, 659.25, 783.99] : [392, 311.13, 261.63];
+        notes.forEach((n, idx) => setTimeout(() => this.playChime(n), idx * 95));
+      },
+
+      playTablaStroke(type) {
+        if (!this.musicOn) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        if (type === "bayan") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(118, now);
+          osc.frequency.exponentialRampToValueAtTime(92, now + 0.22);
+          gain.gain.setValueAtTime(0.08 * this.volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        } else if (type === "na") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(290, now + 0.09);
+          gain.gain.setValueAtTime(0.045 * this.volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(240, now);
+          gain.gain.setValueAtTime(0.028 * this.volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        }
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.3);
+      },
+
+      startMusic() {
+        this.stopMusic();
+        if (!this.musicOn) return;
+        // Gentle 8-beat Kaherwa-inspired pulse
+        const pattern = ["bayan", "na", "tin", "na", "bayan", "tin", "na", "tin"];
+        this.beatIdx = 0;
+        this.musicTimer = setInterval(() => {
+          this.playTablaStroke(pattern[this.beatIdx % pattern.length]);
+          this.beatIdx++;
+        }, 380);
+      },
+
+      stopMusic() {
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+      }
+    };
+
+    /* ----------------------------------------------------------
+       3. APP & GAME STATE
+    ---------------------------------------------------------- */
+    let db = null, auth = null, currentUser = null, appId = "default-app-id";
+    let roomUnsub = null;
+    let isOnline = false;
+    let langMode = "hinglish"; // "hinglish" | "bilingual"
+
+    let myId = "local_" + Math.random().toString(36).slice(2, 8);
+    let myName = "Player";
+
+    let state = null; // Active room/game state
+    let aiTimeout = null;
+    let guessInterval = null;
+    let guessTimeLeft = 20;
+    let currentDialogueSpeech = "";
+
+    /* Firebase Init (Optional, graceful fallback to local Solo/AI mode) */
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined") return;
+        appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+        const cfg = JSON.parse(__firebase_config);
+        const app = initializeApp(cfg);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (currentUser?.uid) myId = currentUser.uid;
+      } catch (err) {
+        console.warn("Firebase unavailable, solo/AI mode ready:", err);
+      }
+    }
+    initFirebase();
+
+    /* ----------------------------------------------------------
+       4. HELPERS & UI UTILITIES
+    ---------------------------------------------------------- */
+    function fmtPts(n) {
+      return String(n).padStart(4, "0");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2300);
+    }
+
+    function showView(name) {
+      ["home", "lobby", "game", "final"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+      });
+      // Show compact Exit button in top header during active game and lobby
+      const exitBtn = document.getElementById("btn-header-exit");
+      if (exitBtn) {
+        exitBtn.classList.toggle("hidden", name !== "game" && name !== "lobby");
+      }
+    }
+
+    function fillBots() {
+      const taken = state.players.length;
+      for (let seat = taken; seat < 4; seat++) {
+        state.players.push({
+          id: "bot_" + seat,
+          name: BOT_NAMES[seat % BOT_NAMES.length],
+          seat,
+          isBot: true,
+          score: 0,
+          role: null,
+          picked: false
+        });
+      }
+    }
+
+    window.hostStartGame = function () {
+      if (!state || state.hostId !== myId) return;
+      AudioEngine.playChime(587.33);
+      fillBots();
+      state.status = "playing";
+      resetRoundState(1, 0);
+      syncState();
+    };
+
+    window.copyRoomCode = function () {
+      if (!state?.code) return;
+      const temp = document.createElement("input");
+      temp.value = state.code;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("Copied room code: " + state.code);
+    };
+
+    window.leaveRoom = function () {
+      confirmExitGame();
+    };
+
+    window.requestExitGame = function () {
+      if (!state || state.status === "finished") {
+        confirmExitGame();
+        return;
+      }
+      openModal("exit");
+    };
+
+    window.confirmExitGame = function () {
+      clearTimeout(aiTimeout);
+      aiTimeout = null;
+      stopGuessTimer();
+      closeModal();
+      const overlay = document.getElementById("round-overlay");
+      if (overlay) overlay.classList.add("hidden");
+      if (roomUnsub) {
+        roomUnsub();
+        roomUnsub = null;
+      }
+      state = null;
+      isOnline = false;
+      currentDialogueSpeech = "";
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      showView("home");
+      showToast("Exited to menu");
+    };
+
+    window.handleHomeClick = function () {
+      if (state && (state.status === "playing" || state.status === "lobby")) {
+        requestExitGame();
+      } else {
+        confirmExitGame();
+      }
+    };
+
+    /* ----------------------------------------------------------
+       6. ROUND ENGINE & STATE TRANSITIONS
+    ---------------------------------------------------------- */
+    function resetRoundState(roundNum, throwerSeat) {
+      stopGuessTimer();
+      state.round = roundNum;
+      state.throwerSeat = throwerSeat;
+      state.phase = "WAIT_THROW";
+      state.chits = [];
+      state.guessedSeat = null;
+      state.lastRoundResult = null;
+      state.suspectExpressions = {};
+      state.players.forEach(p => { p.role = null; p.picked = false; });
+    }
+
+    window.throwCards = function () {
+      if (!state || state.phase !== "WAIT_THROW") return;
+      AudioEngine.playPaperToss();
+      const shuffledRoles = shuffle(["RAJA", "MANTRI", "SIPAHI", "CHOR"]);
+      const rots = [-7, 5, 6, -5];
+      state.chits = shuffledRoles.map((role, idx) => ({
+        role,
+        pickedBySeat: null,
+        rot: rots[idx]
+      }));
+      state.phase = "PICKING";
+      syncState();
+    };
+
+    window.pickChit = function (chitIdx, seat = null) {
+      if (!state || state.phase !== "PICKING") return;
+      const actorSeat = seat !== null ? seat : getMySeat();
+      const player = state.players.find(p => p.seat === actorSeat);
+      const chit = state.chits[chitIdx];
+      if (!player || !chit || player.picked || chit.pickedBySeat !== null) return;
+
+      AudioEngine.playPaperUnfold();
+      chit.pickedBySeat = actorSeat;
+      player.role = chit.role;
+      player.picked = true;
+
+      if (state.players.every(p => p.picked)) {
+        state.phase = "DIALOGUE_RAJA";
+        // Prepare bluff expressions for Chor & Sipahi
+        const chor = state.players.find(p => p.role === "CHOR");
+        const sipahi = state.players.find(p => p.role === "SIPAHI");
+        // Authentic tell weighting: Chor is more often nervous/smirking, Sipahi mostly calm/confident
+        if (chor) state.suspectExpressions[chor.seat] = Math.random() < 0.65 ? "nervous" : "smirk";
+        if (sipahi) state.suspectExpressions[sipahi.seat] = Math.random() < 0.72 ? "confident" : "nervous";
+        AudioEngine.playChime(523.25);
+      }
+      syncState();
+    };
+
+    window.advanceDialogue = function () {
+      if (!state) return;
+      if (state.phase === "DIALOGUE_RAJA") {
+        state.phase = "DIALOGUE_MANTRI";
+        AudioEngine.playChime(659.25);
+      } else if (state.phase === "DIALOGUE_MANTRI") {
+        state.phase = "DIALOGUE_ORDER";
+        AudioEngine.playChime(587.33);
+      } else if (state.phase === "DIALOGUE_ORDER") {
+        state.phase = "GUESSING";
+        AudioEngine.playChime(493.88);
+      }
+      syncState();
+    };
+
+    window.guessChor = function (suspectSeat) {
+      if (!state || state.phase !== "GUESSING") return;
+      stopGuessTimer();
+      const suspect = state.players.find(p => p.seat === suspectSeat);
+      if (!suspect || (suspect.role !== "CHOR" && suspect.role !== "SIPAHI")) return;
+
+      const isCorrect = suspect.role === "CHOR";
+      state.guessedSeat = suspectSeat;
+
+      const roundPoints = {};
+      state.players.forEach(p => {
+        let pts = 0;
+        if (p.role === "RAJA") pts = 1000;
+        else if (p.role === "SIPAHI") pts = 300;
+        else if (p.role === "MANTRI") pts = isCorrect ? 500 : 0;
+        else if (p.role === "CHOR") pts = isCorrect ? 0 : 500;
+        p.score += pts;
+        roundPoints[p.seat] = pts;
+      });
+
+      const mantri = state.players.find(p => p.role === "MANTRI");
+      state.lastRoundResult = {
+        correct: isCorrect,
+        mantriName: mantri.name,
+        suspectName: suspect.name,
+        points: roundPoints
+      };
+      state.history.push({ round: state.round, points: roundPoints, correct: isCorrect });
+      state.phase = "RESULT";
+      AudioEngine.playResult(isCorrect);
+      syncState();
+    };
+
+    window.nextRoundAction = function () {
+      if (!state || state.phase !== "RESULT") return;
+      stopGuessTimer();
+      clearTimeout(aiTimeout);
+      // Always hide overlay and any open modals before transitioning
+      document.getElementById("round-overlay").classList.add("hidden");
+      closeModal();
+
+      if (state.round >= TOTAL_ROUNDS) {
+        state.status = "finished";
+        AudioEngine.playResult(true);
+        // Directly show final screen immediately so it never feels stuck
+        showView("final");
+        renderFinal();
+        if (isOnline && db && currentUser && state?.code) {
+          const roomRef = doc(db, "artifacts", appId, "public", "data", "rmcs_rooms", state.code);
+          setDoc(roomRef, state).catch(err => console.error("Final sync error:", err));
+        }
+        return;
+      } else {
+        const nextThrower = (state.throwerSeat + 1) % 4;
+        resetRoundState(state.round + 1, nextThrower);
+        AudioEngine.playPaperUnfold();
+      }
+      syncState();
+    };
+
+    window.playAgain = function () {
+      if (!state) return;
+      state.players.forEach(p => { p.score = 0; p.role = null; p.picked = false; });
+      state.history = [];
+      state.status = "playing";
+      resetRoundState(1, 0);
+      showView("game");
+      syncState();
+    };
+
+    /* ----------------------------------------------------------
+       7. AI BOT AUTOMATION & 20-SECOND GUESS TIMER
+    ---------------------------------------------------------- */
+    function isHost() {
+      return !isOnline || state?.hostId === myId;
+    }
+
+    function stopGuessTimer() {
+      if (guessInterval) {
+        clearInterval(guessInterval);
+        guessInterval = null;
+      }
+      const box = document.getElementById("guess-timer-box");
+      if (box) box.classList.add("hidden");
+    }
+
+    function startGuessTimer() {
+      const box = document.getElementById("guess-timer-box");
+      const textEl = document.getElementById("guess-timer-text");
+      const barEl = document.getElementById("guess-timer-bar");
+      const labelEl = document.getElementById("guess-timer-label");
+      if (!box || !textEl || !barEl) return;
+
+      // Avoid restarting if already running for this GUESSING phase
+      if (guessInterval) return;
+
+      guessTimeLeft = 20;
+      const mantri = state.players.find(p => p.role === "MANTRI");
+      const isMyTurn = mantri?.seat === getMySeat();
+      labelEl.textContent = isMyTurn ? "Your Guess Timer" : `${mantri?.name || "Mantri"} thinking...`;
+      textEl.textContent = "20s";
+      barEl.style.width = "100%";
+      barEl.style.backgroundColor = "#235D63";
+      box.classList.remove("hidden");
+
+      guessInterval = setInterval(() => {
+        if (!state || state.phase !== "GUESSING") {
+          stopGuessTimer();
+          return;
+        }
+        guessTimeLeft--;
+        if (guessTimeLeft < 0) guessTimeLeft = 0;
+        textEl.textContent = `${guessTimeLeft}s`;
+        barEl.style.width = `${(guessTimeLeft / 20) * 100}%`;
+        barEl.style.backgroundColor = guessTimeLeft <= 5 ? "#A64232" : "#235D63";
+
+        if (guessTimeLeft === 0) {
+          stopGuessTimer();
+          // Host (or local player) auto-submits a random guess on timeout so the round never stalls
+          if (isHost() || isMyTurn) {
+            const suspects = state.players.filter(p => p.role === "CHOR" || p.role === "SIPAHI");
+            if (suspects.length > 0) {
+              const rand = suspects[Math.floor(Math.random() * suspects.length)];
+              showToast("Time's up! Auto-guessing...");
+              guessChor(rand.seat);
+            }
+          }
+        }
+      }, 1000);
+    }
+
+    function runBotAutomationIfHost() {
+      clearTimeout(aiTimeout);
+      if (!state || state.status !== "playing") return;
+
+      if (state.phase === "GUESSING") {
+        startGuessTimer();
+      } else {
+        stopGuessTimer();
+      }
+
+      if (!isHost()) return;
+
+      if (state.phase === "WAIT_THROW") {
+        const thrower = state.players.find(p => p.seat === state.throwerSeat);
+        if (thrower?.isBot) {
+          aiTimeout = setTimeout(() => throwCards(), 1800);
+        }
+      } else if (state.phase === "PICKING") {
+        const unpickedBot = state.players.find(p => p.isBot && !p.picked);
+        const freeIndices = state.chits.map((c, i) => c.pickedBySeat === null ? i : -1).filter(i => i >= 0);
+        if (unpickedBot && freeIndices.length > 0) {
+          const randIdx = freeIndices[Math.floor(Math.random() * freeIndices.length)];
+          aiTimeout = setTimeout(() => pickChit(randIdx, unpickedBot.seat), 1100 + Math.random() * 600);
+        }
+      } else if (state.phase === "DIALOGUE_RAJA" || state.phase === "DIALOGUE_ORDER") {
+        const raja = state.players.find(p => p.role === "RAJA");
+        if (raja?.isBot) {
+          // 3.2s pause so everyone clearly sees who Raja is and reads the line
+          aiTimeout = setTimeout(() => advanceDialogue(), 3200);
+        }
+      } else if (state.phase === "DIALOGUE_MANTRI") {
+        const mantri = state.players.find(p => p.role === "MANTRI");
+        if (mantri?.isBot) {
+          // 3.0s pause so everyone clearly sees who Mantri is
+          aiTimeout = setTimeout(() => advanceDialogue(), 3000);
+        }
+      } else if (state.phase === "GUESSING") {
+        const mantri = state.players.find(p => p.role === "MANTRI");
+        if (mantri?.isBot) {
+          const suspects = state.players.filter(p => p.role === "CHOR" || p.role === "SIPAHI");
+          // Slow AI thinking delay: 4.5s to 7.0s so players can observe both faces
+          const thinkDelay = 4500 + Math.floor(Math.random() * 2500);
+          aiTimeout = setTimeout(() => {
+            if (!state || state.phase !== "GUESSING") return;
+            let pick = suspects[Math.floor(Math.random() * suspects.length)];
+            const nervous = suspects.find(s => state.suspectExpressions[s.seat] === "nervous");
+            if (nervous && Math.random() < 0.65) pick = nervous;
+            guessChor(pick.seat);
+          }, thinkDelay);
+        }
+      }
+    }
+
+    /* ----------------------------------------------------------
+       8. RENDERERS
+    ---------------------------------------------------------- */
+    function getMySeat() {
+      const me = state?.players.find(p => p.id === myId);
+      return me ? me.seat : 0;
+    }
+
+    function renderLobby() {
+      if (!state) return;
+      document.getElementById("lobby-code").textContent = state.code;
+      document.getElementById("lobby-mode-badge").textContent = isOnline ? "Online Room" : "Local + AI";
+
+      const seatsEl = document.getElementById("lobby-seats");
+      seatsEl.innerHTML = "";
+      for (let i = 0; i < 4; i++) {
+        const p = state.players.find(pl => pl.seat === i);
+        if (p) {
+          seatsEl.innerHTML += `
+            <div class="bg-[#F6F4EF] border border-[#D8D1C2] rounded-xl p-3 flex flex-col items-center text-center">
+              ${renderFaceAvatar(p, "confident", 38)}
+              <div class="text-xs font-bold text-[#1E1D1B] mt-1.5 truncate max-w-full">${p.name}</div>
+              <div class="text-[10px] font-semibold ${p.isBot ? "text-[#235D63]" : "text-[#B68A2D]"}">${p.isBot ? "AI Bot" : (p.id === state.hostId ? "Host" : "Player")}</div>
+            </div>
+          `;
+        } else {
+          seatsEl.innerHTML += `
+            <div class="border border-dashed border-[#CFC8BA] rounded-xl p-3 flex flex-col items-center justify-center text-center opacity-75">
+              <div class="w-9 h-9 rounded-full bg-[#ECE8DF] flex items-center justify-center text-[11px] font-bold text-[#6A665E]">AI</div>
+              <div class="text-[11px] font-medium text-[#6A665E] mt-1.5">Empty Seat</div>
+              <div class="text-[9px] text-[#8A857C]">Auto-fills Bot</div>
+            </div>
+          `;
+        }
+      }
+
+      const amHost = isHost();
+      document.getElementById("btn-start-room").classList.toggle("hidden", !amHost);
+      document.getElementById("lobby-wait-msg").classList.toggle("hidden", amHost);
+    }
+
+    function renderSeat(containerId, player) {
+      const el = document.getElementById(containerId);
+      if (!player) { el.innerHTML = ""; return; }
+
+      const mySeat = getMySeat();
+      const isMe = player.seat === mySeat;
+      const isThrower = state.throwerSeat === player.seat;
+      const isSuspect = state.phase === "GUESSING" && (player.role === "CHOR" || player.role === "SIPAHI");
+      const myPlayer = state.players.find(p => p.seat === mySeat);
+      const canIGuessThis = isSuspect && myPlayer?.role === "MANTRI";
+      const isActiveSpeaker =
+        (player.role === "RAJA" && (state.phase === "DIALOGUE_RAJA" || state.phase === "DIALOGUE_ORDER")) ||
+        (player.role === "MANTRI" && state.phase === "DIALOGUE_MANTRI");
+
+      const revealRole =
+        state.phase === "RESULT" ||
+        (isMe && player.picked) ||
+        (player.role === "RAJA" && ["DIALOGUE_RAJA", "DIALOGUE_MANTRI", "DIALOGUE_ORDER", "GUESSING"].includes(state.phase)) ||
+        (player.role === "MANTRI" && ["DIALOGUE_MANTRI", "DIALOGUE_ORDER", "GUESSING"].includes(state.phase));
+
+      const roleObj = revealRole && player.role ? ROLES[player.role] : null;
+      let expr = "neutral";
+      if (state.phase === "GUESSING" && isSuspect) expr = state.suspectExpressions[player.seat] || "neutral";
+      else if (state.phase === "RESULT") expr = player.role === "CHOR" ? (state.lastRoundResult?.correct ? "shock" : "smirk") : "confident";
+
+      const roleBadge = roleObj
+        ? `<span class="mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider border unfold-anim" style="background:${roleObj.bg};color:${roleObj.color};border-color:${roleObj.border}">${roleLabel(player.role)}</span>`
+        : (player.picked ? `<span class="mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-[#ECE8DF] text-[#6A665E]">${isSuspect ? "Hidden" : "Picked"}</span>` : `<span class="mt-0.5 text-[9px] text-[#8A857C]">Waiting...</span>`);
+
+      const tapAttr = canIGuessThis ? `onclick="guessChor(${player.seat})"` : "";
+      const suspectClass = canIGuessThis ? "cursor-pointer suspect-glow ring-2 ring-[#A64232]/70 rounded-2xl p-1.5 bg-[#FAF8F4]/90 active:scale-95 transition" : (isActiveSpeaker ? "speaker-active p-1.5" : "p-1");
+
+      el.innerHTML = `
+        <div ${tapAttr} class="flex flex-col items-center text-center ${suspectClass}">
+          <div class="relative">
+            ${renderFaceAvatar(player, expr, isMe ? 48 : 42)}
+            ${isThrower ? `<span title="Thrower" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#1E1D1B] text-[#F6F4EF] text-[8px] font-bold flex items-center justify-center shadow">T</span>` : ""}
+          </div>
+          <div class="text-[11px] font-bold text-[#1E1D1B] leading-tight mt-1 max-w-[82px] truncate">${isMe ? "You" : player.name}</div>
+          <div class="text-[10px] font-semibold text-[#6A665E] leading-none">${fmtPts(player.score)}</div>
+          ${roleBadge}
+          ${canIGuessThis ? `<span class="mt-1 text-[9px] font-bold text-[#A64232]">Tap: Chor?</span>` : ""}
+        </div>
+      `;
+    }
+
+    function renderGame() {
+      if (!state) return;
+      const mySeat = getMySeat();
+      const seatAt = (offset) => state.players.find(p => p.seat === (mySeat + offset) % 4);
+      const me = seatAt(0);
+      const thrower = state.players.find(p => p.seat === state.throwerSeat);
+
+      document.getElementById("hud-round").textContent = `R${state.round} / ${TOTAL_ROUNDS}`;
+      document.getElementById("hud-thrower").textContent = `Throw: ${thrower?.seat === mySeat ? "You" : thrower?.name}`;
+      document.getElementById("hud-room-tag").textContent = state.code;
+
+      renderSeat("seat-bottom", me);
+      renderSeat("seat-right", seatAt(1));
+      renderSeat("seat-top", seatAt(2));
+      renderSeat("seat-left", seatAt(3));
+
+      // Center Folded Paper Chits
+      const chitsEl = document.getElementById("center-chits");
+      chitsEl.innerHTML = "";
+      if (state.phase === "PICKING") {
+        state.chits.forEach((c, idx) => {
+          const picked = c.pickedBySeat !== null;
+          if (picked) {
+            chitsEl.innerHTML += `<div class="w-16 h-16 rounded-xl border border-dashed border-[#C7BFAE]/60 flex items-center justify-center text-[9px] text-[#8A857C]">Taken</div>`;
+          } else {
+            const canPick = !me.picked;
+            chitsEl.innerHTML += `
+              <button ${canPick ? `onclick="pickChit(${idx})"` : "disabled"}
+                class="parchi ${canPick ? "parchi-interactive cursor-pointer" : "opacity-80"} toss-${idx} w-16 h-16 rounded-xl flex flex-col items-center justify-center">
+                <span class="text-[10px] font-bold tracking-widest text-[#6A665E]">पर्ची</span>
+                <span class="text-[8px] text-[#8A857C] mt-0.5">${canPick ? "Tap" : "..."}</span>
+              </button>
+            `;
+          }
+        });
+      }
+
+      // Dialogue Box
+      const dlgBox = document.getElementById("dialogue-box");
+      const dlgSpk = document.getElementById("dialogue-speaker");
+      const dlgTxt = document.getElementById("dialogue-text");
+      const dlgNote = document.getElementById("dialogue-auto-note");
+      const raja = state.players.find(p => p.role === "RAJA");
+      const mantri = state.players.find(p => p.role === "MANTRI");
+
+      if (state.phase === "DIALOGUE_RAJA") {
+        dlgBox.classList.remove("hidden");
+        dlgSpk.style.color = ROLES.RAJA.color;
+        dlgSpk.textContent = `${raja.seat === mySeat ? "You" : raja.name} (Raja)`;
+        currentDialogueSpeech = "Raja ka Mantri kaun?";
+        dlgTxt.textContent = `"${currentDialogueSpeech}"`;
+        dlgNote.textContent = raja.isBot ? "Auto-next in 3s..." : "";
+      } else if (state.phase === "DIALOGUE_MANTRI") {
+        dlgBox.classList.remove("hidden");
+        dlgSpk.style.color = ROLES.MANTRI.color;
+        dlgSpk.textContent = `${mantri.seat === mySeat ? "You" : mantri.name} (Mantri)`;
+        currentDialogueSpeech = "Main (Me)";
+        dlgTxt.textContent = `"${currentDialogueSpeech}"`;
+        dlgNote.textContent = mantri.isBot ? "Auto-next in 3s..." : "";
+      } else if (state.phase === "DIALOGUE_ORDER" || state.phase === "GUESSING") {
+        dlgBox.classList.remove("hidden");
+        dlgSpk.style.color = ROLES.RAJA.color;
+        dlgSpk.textContent = `${raja.seat === mySeat ? "You" : raja.name} (Raja)`;
+        currentDialogueSpeech = "Chor Sipahi ka pata lagao";
+        dlgTxt.textContent = `"${currentDialogueSpeech}"`;
+        dlgNote.textContent = state.phase === "DIALOGUE_ORDER" && raja.isBot ? "Auto-next in 3s..." : "";
+      } else {
+        dlgBox.classList.add("hidden");
+        if (dlgNote) dlgNote.textContent = "";
+      }
+
+      // Center Action Button
+      const actEl = document.getElementById("center-action");
+      const hintEl = document.getElementById("phase-hint");
+      actEl.innerHTML = "";
+
+      if (state.phase === "WAIT_THROW") {
+        if (state.throwerSeat === mySeat) {
+          actEl.innerHTML = `
+            <button onclick="throwCards()" class="px-5 py-3 rounded-2xl bg-[#1E1D1B] text-[#F6F4EF] font-semibold text-xs shadow-md active:scale-95 transition">
+              Throw 4 Paper Chits
+            </button>`;
+          hintEl.textContent = "Your turn to toss the folded paper chits!";
+        } else {
+          actEl.innerHTML = `<div class="text-xs font-medium text-[#6A665E]">${thrower?.name} is throwing...</div>`;
+          hintEl.textContent = `Round ${state.round}: Rotating thrower`;
+        }
+      } else if (state.phase === "PICKING") {
+        hintEl.textContent = me.picked ? "Waiting for others to pick a chit..." : "Tap any folded paper chit to reveal your role.";
+      } else if (state.phase === "DIALOGUE_RAJA" && raja?.seat === mySeat) {
+        actEl.innerHTML = `<button onclick="advanceDialogue()" class="px-4 py-2 rounded-xl bg-[#B68A2D] text-white font-semibold text-xs shadow active:scale-95 transition">Ask Mantri</button>`;
+        hintEl.textContent = "You are Raja! Call your Mantri.";
+      } else if (state.phase === "DIALOGUE_MANTRI" && mantri?.seat === mySeat) {
+        actEl.innerHTML = `<button onclick="advanceDialogue()" class="px-4 py-2 rounded-xl bg-[#235D63] text-white font-semibold text-xs shadow active:scale-95 transition">Say "Main (Me)"</button>`;
+        hintEl.textContent = "You are Mantri! Answer the Raja.";
+      } else if (state.phase === "DIALOGUE_ORDER" && raja?.seat === mySeat) {
+        actEl.innerHTML = `<button onclick="advanceDialogue()" class="px-4 py-2 rounded-xl bg-[#B68A2D] text-white font-semibold text-xs shadow active:scale-95 transition">Order Search</button>`;
+        hintEl.textContent = "Tell Mantri to find the Chor!";
+      } else if (state.phase === "GUESSING") {
+        hintEl.textContent = mantri?.seat === mySeat
+          ? "Study both faces and tap who you think is the Chor!"
+          : `${mantri?.name} is reading the faces...`;
+      } else {
+        hintEl.textContent = "";
+      }
+
+      // Round Result Overlay
+      const overlay = document.getElementById("round-overlay");
+      if (state.phase === "RESULT" && state.lastRoundResult) {
+        overlay.classList.remove("hidden");
+        const res = state.lastRoundResult;
+        const badge = document.getElementById("result-badge");
+        badge.textContent = res.correct ? "Correct Guess!" : "Wrong Guess!";
+        badge.style.background = res.correct ? "#E5ECE8" : "#F7E5E2";
+        badge.style.color = res.correct ? "#344E41" : "#A64232";
+        document.getElementById("result-title").textContent = res.correct ? "Chor Caught!" : "Chor Escaped!";
+        document.getElementById("result-sub").textContent = `${res.mantriName} guessed ${res.suspectName}`;
+
+        const rowsEl = document.getElementById("result-rows");
+        rowsEl.innerHTML = state.players.map(p => {
+          const rObj = ROLES[p.role];
+          const pts = res.points[p.seat];
+          return `
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl border" style="background:${rObj.bg};border-color:${rObj.border}">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-[#1E1D1B]">${p.seat === mySeat ? "You" : p.name}</span>
+                <span class="text-[10px] font-semibold" style="color:${rObj.color}">${rObj.label}</span>
+              </div>
+              <span class="text-xs font-bold text-[#1E1D1B]">+${fmtPts(pts)}</span>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("btn-next-round").textContent = state.round >= TOTAL_ROUNDS ? "View Final Scoreboard" : `Start Round ${state.round + 1}`;
+      } else {
+        overlay.classList.add("hidden");
+      }
+    }
+
+    function renderFinal() {
+      if (!state) return;
+      const sorted = [...state.players].sort((a, b) => b.score - a.score);
+      const winner = sorted[0];
+      document.getElementById("final-winner-text").textContent = `Winner: ${winner.name} (${fmtPts(winner.score)} pts)`;
+
+      const listEl = document.getElementById("final-leaderboard");
+      listEl.innerHTML = sorted.map((p, idx) => `
+        <div class="flex items-center justify-between p-3.5 rounded-2xl border ${idx === 0 ? "bg-[#F8F0DC] border-[#E6D3A3] shadow-sm" : "bg-[#FAF8F4] border-[#E5E0D5]"}">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${idx === 0 ? "bg-[#B68A2D] text-white" : "bg-[#ECE8DF] text-[#1E1D1B]"}">#${idx + 1}</span>
+            ${renderFaceAvatar(p, idx === 0 ? "confident" : "neutral", 38)}
+            <div>
+              <div class="text-sm font-bold text-[#1E1D1B]">${p.id === myId ? "You (" + p.name + ")" : p.name}</div>
+              <div class="text-[10px] text-[#6A665E]">${p.isBot ? "AI Bot" : "Human Player"}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="font-display text-lg font-bold text-[#1E1D1B]">${fmtPts(p.score)}</div>
+            <div class="text-[9px] uppercase tracking-wider text-[#6A665E]">Points</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.speakCurrentDialogue = function () {
+      if (!currentDialogueSpeech || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(currentDialogueSpeech);
+      u.lang = "hi-IN";
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    };
+
+    /* ----------------------------------------------------------
+       9. MODALS & SETTINGS
+    ---------------------------------------------------------- */
+    window.openModal = function (name) {
+      document.getElementById("modal-backdrop").classList.remove("hidden");
+      ["instructions", "settings", "scoreboard", "exit"].forEach(m => {
+        document.getElementById("modal-" + m).classList.toggle("hidden", m !== name);
+      });
+      if (name === "scoreboard") renderScoreboardModal();
+    };
+
+    window.closeModal = function () {
+      document.getElementById("modal-backdrop").classList.add("hidden");
+    };
+
+    window.closeModalOnBackdrop = function (e) {
+      if (e.target.id === "modal-backdrop") closeModal();
+    };
+
+    function renderScoreboardModal() {
+      const el = document.getElementById("scoreboard-content");
+      if (!state || !state.players) {
+        el.innerHTML = `<p class="text-center text-[#6A665E] py-6">Start a game to view round-by-round scores.</p>`;
+        return;
+      }
+      const headerCols = state.players.map(p => `<th class="py-2 px-1 text-right font-bold truncate max-w-[68px]">${p.id === myId ? "You" : p.name.replace("Bot ", "")}</th>`).join("");
+      const rows = state.history.map(h => `
+        <tr class="border-b border-[#E5E0D5]">
+          <td class="py-1.5 px-1 font-semibold text-[#6A665E]">R${h.round}</td>
+          ${state.players.map(p => `<td class="py-1.5 px-1 text-right tabular-nums">${fmtPts(h.points[p.seat] || 0)}</td>`).join("")}
+        </tr>
+      `).join("");
+
+      const totals = `
+        <tr class="bg-[#ECE8DF] font-bold">
+          <td class="py-2 px-1">Total</td>
+          ${state.players.map(p => `<td class="py-2 px-1 text-right tabular-nums">${fmtPts(p.score)}</td>`).join("")}
+        </tr>
+      `;
+
+      el.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead><tr class="border-b border-[#1E1D1B]"><th class="py-2 px-1">Rnd</th>${headerCols}</tr></thead>
+          <tbody>${rows || `<tr><td colspan="5" class="py-4 text-center text-[#6A665E]">No completed rounds yet.</td></tr>`}</tbody>
+          <tfoot>${totals}</tfoot>
+        </table>
+      `;
+    }
+
+    function updateSwitchUI(btnId, isOn) {
+      const btn = document.getElementById(btnId);
+      btn.classList.toggle("bg-[#1E1D1B]", isOn);
+      btn.classList.toggle("bg-[#DCD6C8]", !isOn);
+      btn.querySelector("span").style.transform = isOn ? "translateX(20px)" : "translateX(0px)";
+    }
+
+    window.toggleMusic = function () {
+      AudioEngine.musicOn = !AudioEngine.musicOn;
+      updateSwitchUI("toggle-music", AudioEngine.musicOn);
+      if (AudioEngine.musicOn) AudioEngine.startMusic();
+      else AudioEngine.stopMusic();
+    };
+
+    window.toggleSFX = function () {
+      AudioEngine.sfxOn = !AudioEngine.sfxOn;
+      updateSwitchUI("toggle-sfx", AudioEngine.sfxOn);
+      if (AudioEngine.sfxOn) AudioEngine.playChime(523.25);
+    };
+
+    window.setVolume = function (val) {
+      AudioEngine.volume = Number(val) / 100;
+      document.getElementById("vol-label").textContent = val + "%";
+    };
+
+    window.toggleLang = function () {
+      langMode = langMode === "hinglish" ? "bilingual" : "hinglish";
+      document.getElementById("toggle-lang").textContent = langMode === "hinglish" ? "Hinglish" : "Hindi + Eng";
+      if (state && state.status === "playing") renderGame();
+    };
+  </script>
+</body>
+</html>
